@@ -1,0 +1,14 @@
+# Local development notes.
+/REFACTORING_JOURNAL.md
+
+# Java compilation and build output.
+*.class
+/build/
+/out/
+/target/
+
+# Local IDE and operating system files.
+/.idea/
+*.iml
+.DS_Store
+Thumbs.db
