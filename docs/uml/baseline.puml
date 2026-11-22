@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+title Original architecture (historical baseline)
+class StockMarketSimulator {
+  main()
+  buyAssetTimer()
+  portfolioTimer()
+  dividendPayout()
+  inputInt()
+  cls()
+}
+class Account {
+  balance : double
+  tick : int
+  ownedAssets : ArrayList<Assets>
+}
+class Assets {
+  buyPrice : double
+  quantity : int
+  getPriceChange()
+  getChange()
+}
+Assets <|-- companyStock
+companyStock <|-- dividendCompanyStock
+Assets <|-- commodityAsset
+Assets <|-- currencyAsset
+Assets <|-- cryptoAsset
+Assets <|-- etfAsset
+StockMarketSimulator --> Account
+StockMarketSimulator --> Assets
+Account o-- Assets
+note right of StockMarketSimulator
+  UI, business rules, catalogue,
+  input and six timers share one class.
+end note
+@enduml
