@@ -89,36 +89,9 @@ public class StockMarketSimulator
         
     }
    
-    public static void  assetsData(Account acc){
-        String[] currencyPairs = {"USD:EUR", "EUR:GBP", "GBP:NZD", "GBP:CAD"};
-        double[] currencyPrice = {0.8344,0.8575,1.9401,1.7547};
-
-        String[] cryptoName = {"BTC", "ETH", "LTC", "XRP"};
-        double[] cryptoPrice = {42981.32,1248.18,161.61,0.33};
-        int[] transactionSize = {100000000, 1000000, 10000, 1000};
-
-        String[][] companyName = {{"Microsoft (MSFT)", "Apple (AAPL)", "Tesla (TSLA)", "GameStop (GME)"}, /*Dividend paying stocks*/{"BP PLC (BP)", "AT&T (T)", "IBM (IBM)", "Exxon Mobil (XOM)"}};
-        double[][] companyPrice = {{235.75,121.03,693.73,5645.33},{3.23, 25.82, 123.60, 58.94}};
-        double[][] dividendYieldANDDate = {{0.0566, 0.0698, 0.051, 0.0562}, {10, 16, 9, 14}};
-
-        String[] etfName = {"FTSE 100", "S&P 500", "Global Clean Energy", "FTSE Japan"};
-        String[] etfCountry = {"UK", "USA", "Global", "Japan"};
-        double[] etfPrice = {30.06, 53.68, 51.66, 22.18};
-
-        String[] commodityName = {"Physical Gold", "Crude Oil", "Physical Silver", "Physical Platinum"};
-        double [] commodityPrice = {24.06, 5.13, 17.27, 93.62};
-
-        Assets[][] polyAssets =
-                {initCompanyStock(companyName[0], companyPrice[0]),
-                initCommodityAssets(commodityName, commodityPrice),
-                initCurrencyAssets(currencyPairs, currencyPrice),
-                initETFAssets(etfName, etfPrice, etfCountry)};
-
-        dividendCompanyStock[] dividendCompanyStocks = initDividendCompanyAssets(companyName[1], companyPrice[1], dividendYieldANDDate[0], dividendYieldANDDate[1]);
-        cryptoAsset[] cryptoAssets = initCryptoAssets(cryptoName, cryptoPrice, transactionSize);
-        etfAsset[] etfAssets = initETFAssets(etfName, etfPrice, etfCountry);
-        
-        mainTimer(acc, polyAssets, dividendCompanyStocks, cryptoAssets); 
+    public static void assetsData(Account acc) {
+        LegacyMarketCatalog catalog = LegacyMarketCatalog.create();
+        mainTimer(acc, catalog.standard(), catalog.dividends(), catalog.crypto());
     }
 
     public static currencyAsset[] initCurrencyAssets(String[] currencyName, double[] currencyPrice){
