@@ -8,6 +8,12 @@ import java.util.Map;
 final class Portfolio {
     private final Map<AssetId,Holding> holdings=new LinkedHashMap<>();
     List<Holding> holdings() { return List.copyOf(holdings.values()); }
+    Holding holding(AssetId id) {
+        Holding holding=holdings.get(id);
+        if(holding==null) throw new IllegalArgumentException("No holding for "+id);
+        return holding;
+    }
+    void remove(AssetId id) { holdings.remove(id); }
     Holding purchase(AssetId id, int quantity, Money cost) {
         Holding previous=holdings.get(id);
         int total=quantity;

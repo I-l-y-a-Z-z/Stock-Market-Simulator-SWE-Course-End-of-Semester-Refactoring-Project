@@ -50,4 +50,31 @@ class TradingServiceTest {
         var receipt=trades.buy(new AssetId("USD:EUR"),100);
         assertEquals(Money.of("83.44"),receipt.value());
     }
+    @Test void saleUsesCurrentSellQuoteAndRemovesWholeHolding() {
+        trades.buy(msft,2);
+        market.asset(msft).reprice(new BigDecimal("300"));
+        var receipt=trades.sellAll(msft);
+        assertEquals(Money.of("540"),receipt.value());
+        assertEquals(Money.of("1068.50"),account.balance());
+        assertTrue(account.holdings().isEmpty());
+        assertThrows(IllegalArgumentException.class,()->trades.sellAll(msft));
+        assertEquals(Money.of("1068.50"),account.balance());
+    }
+    @Test void anyHoldingCanBeSoldInALargePortfolio() {
+        account.credit(Money.of("1000000"));
+        for(var asset:market.assets()) trades.buy(asset.id(),1);
+        var id=new AssetId("XRP");
+        var before=account.balance();
+        var receipt=trades.sellAll(id);
+        assertEquals(Money.of("0.26"),receipt.value());
+        assertEquals(before.plus(receipt.value()),account.balance());
+        assertEquals(23,account.holdings().size());
+        assertFalse(account.holdings().stream().anyMatch(h->h.id().equals(id)));
+    }
+    @Test void cryptoSaleUsesCryptoPolicy() {
+        var id=new AssetId("XRP");
+        trades.buy(id,10);
+        market.asset(id).reprice(new BigDecimal("1.00"));
+        assertEquals(Money.of("8.00"),trades.sellAll(id).value());
+    }
 }

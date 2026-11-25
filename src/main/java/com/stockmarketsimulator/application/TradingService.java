@@ -18,4 +18,11 @@ public final class TradingService {
             return new TradeReceipt(id,quantity,quote.cost(quantity));
         }
     }
+    public TradeReceipt sellAll(AssetId id) {
+        synchronized(account) {
+            Quote quote=market.asset(id).quote();
+            Holding sold=account.sell(quote);
+            return new TradeReceipt(id,sold.quantity(),quote.proceeds(sold.quantity()));
+        }
+    }
 }

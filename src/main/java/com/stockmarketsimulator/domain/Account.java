@@ -26,4 +26,11 @@ public final class Account {
         balance=remaining;
         return holding;
     }
+    public Holding sell(Quote quote) {
+        Holding holding=portfolio.holding(quote.id());
+        Money credited=balance.plus(quote.proceeds(holding.quantity()));
+        portfolio.remove(quote.id());
+        balance=credited;
+        return holding;
+    }
 }
