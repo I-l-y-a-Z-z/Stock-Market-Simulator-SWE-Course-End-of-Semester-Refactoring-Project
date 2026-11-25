@@ -8,4 +8,17 @@ import java.util.Map;
 final class Portfolio {
     private final Map<AssetId,Holding> holdings=new LinkedHashMap<>();
     List<Holding> holdings() { return List.copyOf(holdings.values()); }
+    Holding purchase(AssetId id, int quantity, Money cost) {
+        Holding previous=holdings.get(id);
+        int total=quantity;
+        Money totalCost=cost;
+        if(previous!=null) {
+            try { total=Math.addExact(previous.quantity(),quantity); }
+            catch(ArithmeticException e) { throw new IllegalArgumentException("Quantity exceeds the supported limit",e); }
+            totalCost=previous.totalCost().plus(cost);
+        }
+        Holding next=new Holding(id,total,totalCost);
+        holdings.put(id,next);
+        return next;
+    }
 }
