@@ -43,7 +43,7 @@ java -jar target/stock-market-simulator.jar
 
 Rebuild after source changes. The runnable JAR includes runtime dependencies; JUnit and Mockito are test-only dependencies and are not packaged with the application.
 
-Enter a username and starting balance, then use the numbered menus. Press **Ctrl+C** to stop the simulator.
+Enter a username and starting balance, then use the numbered menus. Choose an asset by its displayed ID when buying or selling. Enter **0** to go back or exit; end-of-input also exits cleanly. The market advances every 1500 ms independently of navigation. Menus refresh between commands so background updates do not overwrite typed input.
 
 ## Build dependencies
 

@@ -117,7 +117,7 @@
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>StockMarketSimulator</mainClass>
+                                    <mainClass>com.stockmarketsimulator.Main</mainClass>
                                 </transformer>
                             </transformers>
                         </configuration>
