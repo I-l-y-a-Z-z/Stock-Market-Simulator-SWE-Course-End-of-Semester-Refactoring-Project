@@ -12,6 +12,7 @@ public final class MarketEngine {
     private final DividendService dividends;
     private final PriceMovement movement;
     private final IntUnaryOperator selection;
+    private final MarketEvents events=new MarketEvents();
     private long tick;
     public MarketEngine(Account account, MarketCatalog market, DividendService dividends,
                         PriceMovement movement, IntUnaryOperator selection) {
@@ -20,7 +21,23 @@ public final class MarketEngine {
         this.selection=Objects.requireNonNull(selection);
     }
     public long tick() { synchronized(account) { return tick; } }
-    public TickResult advance() {
+    public MarketEvents events() { return events; }
+    public MarketSnapshot snapshot() {
+        synchronized(account) {
+            var assets=market.assets().stream().map(asset->{
+                Quote quote=asset.quote();
+                return new MarketSnapshot.AssetView(asset.id(),asset.name(),asset.category(),quote.buy(),quote.sell(),asset.changePercent());
+            }).toList();
+            var positions=account.holdings().stream().map(holding->{
+                Asset asset=market.asset(holding.id());
+                return new MarketSnapshot.PositionView(holding.id(),asset.name(),holding.quantity(),holding.totalCost(),
+                    holding.averageCost(),asset.quote().proceeds(holding.quantity()));
+            }).toList();
+            return new MarketSnapshot(account.name(),account.balance(),tick,assets,positions);
+        }
+    }
+    public synchronized TickResult advance() {
+        TickResult result;
         synchronized(account) {
             long next=Math.incrementExact(tick);
             var assets=market.assets();
@@ -30,7 +47,9 @@ public final class MarketEngine {
             asset.reprice(movement.nextPrice(asset));
             var payments=dividends.pay(next);
             tick=next;
-            return new TickResult(tick,payments);
+            result=new TickResult(tick,payments);
         }
+        events.publish(result);
+        return result;
     }
 }
