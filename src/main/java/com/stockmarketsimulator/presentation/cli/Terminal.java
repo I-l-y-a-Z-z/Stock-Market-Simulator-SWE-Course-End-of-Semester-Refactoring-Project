@@ -1,4 +1,6 @@
 package com.stockmarketsimulator.presentation.cli;
 
 @FunctionalInterface
-public interface Terminal { void clear(); }
+public interface Terminal {
+  void clear();
+}

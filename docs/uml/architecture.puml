@@ -1,0 +1,74 @@
+@startuml
+!pragma layout smetana
+title Refactored core responsibilities
+package Presentation {
+  class ConsoleApplication
+  interface Terminal
+  class PlatformTerminal
+}
+package Application {
+  class SimulationSession
+  class TradingService
+  class DividendService
+  class MarketEngine
+  class MarketRunner
+  class MarketEvents
+  class NotificationCenter
+  class MarketSnapshot
+}
+package Ports {
+  interface MarketCatalog
+  interface PriceMovement
+  interface TickScheduler
+}
+package Domain {
+  class Account
+  class Portfolio
+  class Holding
+  class Asset
+  class AssetId
+  class Money
+  class DividendTerms
+  interface SellPricePolicy
+  enum SpreadPolicy
+}
+package Infrastructure {
+  class InMemoryMarketCatalog
+  class SeededMarketFactory
+  class RandomWalk
+  class ExecutorTickScheduler
+}
+ConsoleApplication --> SimulationSession
+ConsoleApplication --> Terminal
+PlatformTerminal ..|> Terminal
+SimulationSession *-- TradingService
+SimulationSession *-- MarketEngine
+SimulationSession *-- MarketRunner
+TradingService --> Account
+TradingService --> MarketCatalog
+DividendService --> Account
+DividendService --> MarketCatalog
+MarketEngine --> DividendService
+MarketEngine --> PriceMovement
+MarketEngine --> MarketSnapshot
+MarketEngine *-- MarketEvents
+MarketEvents --> NotificationCenter : observes authoritative payments
+MarketRunner --> MarketEngine
+MarketRunner --> TickScheduler
+Account *-- Portfolio
+Portfolio o-- Holding
+Holding --> AssetId
+Holding --> Money
+Asset --> AssetId
+Asset --> DividendTerms
+Asset --> SellPricePolicy
+SpreadPolicy ..|> SellPricePolicy
+InMemoryMarketCatalog ..|> MarketCatalog
+RandomWalk ..|> PriceMovement
+ExecutorTickScheduler ..|> TickScheduler
+SeededMarketFactory --> InMemoryMarketCatalog
+note bottom of Account
+  Session account monitor serializes
+  ticks, quote capture and trades.
+end note
+@enduml

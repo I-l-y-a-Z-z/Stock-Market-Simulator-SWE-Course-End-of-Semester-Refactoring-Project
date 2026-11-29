@@ -1,0 +1,24 @@
+@startuml
+title Buy / whole-holding sale
+actor User
+participant "Presentation controller" as UI
+participant TradingService as Trade
+participant MarketCatalog as Market
+participant Account
+User -> UI : Choose asset ID and operation
+UI -> Trade : buy(id, quantity) / sellAll(id)
+critical Shared account monitor
+  Trade -> Market : Resolve ID and capture current quote
+  Market --> Trade : Quote (buy and policy-specific sell)
+  Trade -> Account : Validate and apply operation
+  alt Invalid quantity, funds or ownership
+    Account --> Trade : IllegalArgumentException
+    note right: Balance and holdings stay unchanged
+  else Valid request
+    Account -> Account : Update holding and cash together
+    Account --> Trade : Authoritative holding
+    Trade --> UI : Immutable TradeReceipt
+  end
+end
+UI --> User : Result or validation message
+@enduml

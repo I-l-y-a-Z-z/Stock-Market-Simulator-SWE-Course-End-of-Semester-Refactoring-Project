@@ -1,0 +1,23 @@
+@startuml
+title One scheduled logical tick
+start
+:Scheduler fires every 1500 ms;
+:Acquire shared account monitor;
+:Select one instrument and calculate next quote;
+if (Valid positive quote?) then (yes)
+  :Apply quote;
+  :Check each holding for due dividends;
+  :Sum authoritative per-share cash payments;
+  :Credit cash once and advance tick;
+  :Capture immutable tick result;
+  :Release account monitor;
+  :Notify subscribers in order;
+  if (Subscriber fails?) then (yes)
+    :Record failure and continue other subscribers;
+  endif
+else (no)
+  :Leave tick and quote unchanged;
+  :Release monitor and report error;
+endif
+stop
+@enduml
