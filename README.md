@@ -45,6 +45,22 @@ Rebuild after source changes. The runnable JAR includes runtime dependencies; JU
 
 Enter a username and starting balance, then use the numbered menus. Choose an asset by its displayed ID when buying or selling. Enter **0** to go back or exit; end-of-input also exits cleanly. The market advances every 1500 ms independently of navigation. Menus refresh between commands so background updates do not overwrite typed input.
 
+## JavaFX interface
+
+On a desktop with JDK 17+ and a graphical display, run `./mvnw -Pjavafx javafx:run`
+(Windows: `.\mvnw.cmd -Pjavafx javafx:run`). The optional profile downloads the
+platform-specific JavaFX 17 libraries. Linux desktops need GTK 3.
+
+Create an account, select an instrument, enter a positive quantity and choose
+**Buy**. **Sell holding** liquidates the selected owned instrument. The Portfolio
+and Notifications tabs share the CLI's services. Closing the window stops its
+scheduler and unsubscribes view updates. Data lasts for the current session only.
+
+`./mvnw -Pjavafx clean verify` also runs a headless scene test using Monocle.
+The default build and CLI do not require JavaFX or a display.
+Desktop build output is isolated in `target/javafx` so switching profiles does
+not leave desktop tests or classes in the CLI build.
+
 ## Build dependencies
 
 The following versions are retained from the existing build setup:

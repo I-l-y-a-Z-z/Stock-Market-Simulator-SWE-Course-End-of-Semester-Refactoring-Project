@@ -54,4 +54,6 @@ programmatic service API is the shared boundary for additional presentation.
 - [Market tick activity](uml/market-activity.svg) ([source](uml/market-activity.puml))
 
 The baseline diagram is historical. The other diagrams describe the implemented
-core and will be updated when the optional presentation adapter is added.
+core and optional JavaFX adapter. `SimulatorViewModel` exposes commands and state
+without JavaFX imports; `JavaFxApplication` marshals event callbacks onto the FX
+thread and unsubscribes/stops the session when its window closes.

@@ -1,0 +1,51 @@
+.root {
+    -fx-font-family: "DejaVu Sans";
+    -fx-font-size: 13px;
+    -fx-base: #142135;
+    -fx-background-color: #0b1220;
+    -fx-accent: #34d399;
+    -fx-focus-color: #34d399;
+    -fx-faint-focus-color: transparent;
+}
+.label { -fx-text-fill: #e2e8f0; }
+.eyebrow { -fx-text-fill: #34d399; -fx-font-size: 11px; -fx-font-weight: bold; }
+.hero { -fx-font-size: 30px; -fx-font-weight: bold; }
+.title { -fx-font-size: 26px; -fx-font-weight: bold; }
+.muted, .field-label { -fx-text-fill: #94a3b8; -fx-font-size: 11px; }
+.field-label { -fx-font-weight: bold; }
+.metric { -fx-font-size: 27px; -fx-font-weight: bold; }
+.metric-card, .login-card, .command-bar {
+    -fx-background-color: #111d30;
+    -fx-background-radius: 12px;
+    -fx-border-color: #22334b;
+    -fx-border-radius: 12px;
+    -fx-padding: 20px;
+}
+.login-card { -fx-padding: 34px; }
+.command-bar { -fx-padding: 16px; }
+.text-field, .combo-box {
+    -fx-background-color: #0b1526;
+    -fx-text-fill: #e2e8f0;
+    -fx-prompt-text-fill: #64748b;
+    -fx-border-color: #2b3e58;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px;
+}
+.button { -fx-padding: 11px 22px; -fx-background-radius: 6px; -fx-cursor: hand; }
+.primary { -fx-background-color: #34d399; -fx-text-fill: #052e24; -fx-font-weight: bold; }
+.primary:hover { -fx-background-color: #6ee7b7; }
+.table-view { -fx-background-color: #111d30; -fx-border-color: #22334b; }
+.table-view .column-header, .table-view .filler { -fx-background-color: #18283e; -fx-size: 38px; }
+.table-view .column-header .label { -fx-text-fill: #94a3b8; -fx-font-size: 10px; -fx-alignment: center-left; }
+.table-row-cell { -fx-background-color: #111d30; -fx-cell-size: 39px; }
+.table-row-cell:odd { -fx-background-color: #132035; }
+.table-row-cell:selected { -fx-background-color: #164137; }
+.table-cell { -fx-text-fill: #e2e8f0; -fx-border-color: transparent; -fx-alignment: center-left; }
+.tab-pane .tab-header-area .tab-header-background { -fx-background-color: #0b1220; }
+.tab { -fx-padding: 8px 18px; -fx-background-color: #142135; }
+.tab:selected { -fx-background-color: #23443e; }
+.list-view { -fx-background-color: #111d30; }
+.list-view .list-cell { -fx-background-color: #111d30; -fx-text-fill: #e2e8f0; -fx-padding: 14px; }
+.status { -fx-text-fill: #a7f3d0; }
+.error { -fx-text-fill: #fda4af; }

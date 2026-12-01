@@ -3,6 +3,8 @@
 title Refactored core responsibilities
 package Presentation {
   class ConsoleApplication
+  class JavaFxApplication
+  class SimulatorViewModel
   interface Terminal
   class PlatformTerminal
 }
@@ -39,6 +41,9 @@ package Infrastructure {
   class ExecutorTickScheduler
 }
 ConsoleApplication --> SimulationSession
+JavaFxApplication --> SimulatorViewModel
+SimulatorViewModel --> SimulationSession
+MarketEvents --> SimulatorViewModel : refresh subscription
 ConsoleApplication --> Terminal
 PlatformTerminal ..|> Terminal
 SimulationSession *-- TradingService
