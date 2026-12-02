@@ -1,0 +1,8 @@
+# Send only the headless build inputs; never send Git or the private journal.
+**
+!pom.xml
+!src/
+!src/main/
+!src/main/**
+!src/test/
+!src/test/**

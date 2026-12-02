@@ -35,3 +35,12 @@ jobs:
           name: test-reports-${{ matrix.os }}
           path: target/surefire-reports/
           retention-days: 7
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Build headless image and run finite demo
+        run: |
+          docker build -t stock-market-simulator:test .
+          docker run --rm stock-market-simulator:test
