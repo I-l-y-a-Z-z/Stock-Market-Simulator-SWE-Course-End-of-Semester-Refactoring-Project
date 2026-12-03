@@ -133,10 +133,20 @@ public final class JavaFxApplication extends Application {
   }
 
   private Parent dashboard() {
+    VBox root = new VBox(20, heading(), metrics(), tabs(), tradingPanel());
+    root.setPadding(new Insets(28));
+    return root;
+  }
+
+  private VBox heading() {
     var snapshot = model.snapshot();
     Label title = label("Market overview", "title");
     Label subtitle = label(snapshot.username() + "  /  Historical simulation data", "muted");
     VBox heading = new VBox(5, label("STOCK MARKET SIMULATOR", "eyebrow"), title, subtitle);
+    return heading;
+  }
+
+  private HBox metrics() {
     balanceLabel = label("", "metric");
     balanceLabel.setId("balance-label");
     equityLabel = label("", "metric");
@@ -148,6 +158,10 @@ public final class JavaFxApplication extends Application {
             metric("LIQUIDATION EQUITY", equityLabel),
             metric("MARKET TICK", tickLabel));
 
+    return metrics;
+  }
+
+  private TabPane tabs() {
     marketTable = marketTable();
     portfolioTable = portfolioTable();
     notifications = new ListView<>();
@@ -181,6 +195,10 @@ public final class JavaFxApplication extends Application {
     tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
     VBox.setVgrow(tabs, Priority.ALWAYS);
 
+    return tabs;
+  }
+
+  private VBox tradingPanel() {
     assetId = new TextField();
     assetId.setId("asset-id");
     assetId.setEditable(false);
@@ -216,9 +234,7 @@ public final class JavaFxApplication extends Application {
     status = label("Ready", "status");
     status.setId("status");
     status.setWrapText(true);
-    VBox root = new VBox(20, heading, metrics, tabs, commands, status);
-    root.setPadding(new Insets(28));
-    return root;
+    return new VBox(12, commands, status);
   }
 
   private TableView<AssetView> marketTable() {

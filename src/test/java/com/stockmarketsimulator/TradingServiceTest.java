@@ -89,6 +89,15 @@ class TradingServiceTest {
   }
 
   @Test
+  void currencySalesKeepPrecisionUntilCashSettlement() {
+    var id = new AssetId("USD:EUR");
+    trades.buy(id, 100);
+    market.asset(id).reprice(new BigDecimal("1.2345"));
+    assertEquals(Money.of("111.11"), trades.sellAll(id).value());
+    assertEquals(Money.of("1027.67"), account.balance());
+  }
+
+  @Test
   void cryptoSaleUsesCryptoPolicy() {
     var id = new AssetId("XRP");
     trades.buy(id, 10);

@@ -16,8 +16,8 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: actions/setup-java@v4.7.1
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
         with:
           distribution: temurin
           java-version: '17'
@@ -30,16 +30,46 @@ jobs:
         run: .\mvnw.cmd --batch-mode --no-transfer-progress clean verify
       - name: Save test reports
         if: always()
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
           name: test-reports-${{ matrix.os }}
           path: target/surefire-reports/
+          retention-days: 7
+      - name: Save runnable JAR and core coverage
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: simulator-and-coverage
+          path: |
+            target/stock-market-simulator.jar
+            target/site/jacoco/
+          retention-days: 7
+
+  desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Verify desktop with a headless scene
+        run: ./mvnw --batch-mode --no-transfer-progress -Pjavafx clean verify
+      - name: Save desktop scene and test reports
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: desktop-verification
+          path: |
+            target/javafx-dashboard.png
+            target/javafx/surefire-reports/
           retention-days: 7
 
   container:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
       - name: Build headless image and run finite demo
         run: |
           docker build -t stock-market-simulator:test .

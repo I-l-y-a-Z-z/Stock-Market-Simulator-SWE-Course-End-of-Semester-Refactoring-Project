@@ -20,7 +20,7 @@ public final class DividendService {
 
   public List<DividendPayment> pay(long tick) {
     synchronized (account) {
-      if (tick < lastProcessed || tick < 0)
+      if (tick < lastProcessed)
         throw new IllegalArgumentException("Dividend time cannot move backwards");
       if (tick == lastProcessed) return List.of();
       List<DividendPayment> payments = new ArrayList<>();

@@ -42,6 +42,9 @@ class DomainTest {
     asset.reprice(new BigDecimal("259.325"));
     assertEquals(new BigDecimal("259.33"), asset.quote().buy());
     assertEquals(new BigDecimal("235.75"), asset.initialPrice());
+    assertEquals(new BigDecimal("10.00"), asset.changePercent());
+    asset.reprice(new BigDecimal("212.175"));
+    assertEquals(new BigDecimal("-10.00"), asset.changePercent());
     assertThrows(IllegalArgumentException.class, () -> asset.reprice(BigDecimal.ZERO));
   }
 
