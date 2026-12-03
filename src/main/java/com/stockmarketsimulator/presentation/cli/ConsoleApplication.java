@@ -118,7 +118,16 @@ public final class ConsoleApplication {
                       + a.sell()
                       + " | "
                       + a.changePercent()
-                      + "%"));
+                      + "%"
+                      + a.dividends()
+                          .map(
+                              terms ->
+                                  " | Dividend "
+                                      + terms.perShare()
+                                      + " per share every "
+                                      + terms.interval()
+                                      + " ticks")
+                          .orElse("")));
       String selected = read("Buy asset id (0 back): ");
       if (back(selected)) return;
       try {

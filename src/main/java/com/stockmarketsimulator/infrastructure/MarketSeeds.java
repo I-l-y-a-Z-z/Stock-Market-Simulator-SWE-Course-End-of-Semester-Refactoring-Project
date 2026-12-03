@@ -14,25 +14,24 @@ public final class MarketSeeds {
       String price,
       String country,
       int dividendInterval,
-      String dividendPerShare,
-      int transactionSize) {}
+      String dividendPerShare) {}
 
   private MarketSeeds() {}
 
   private static Seed asset(String id, String name, AssetCategory category, String price) {
-    return new Seed(id, name, category, price, "", 0, "0", 0);
+    return new Seed(id, name, category, price, "", 0, "0");
   }
 
   private static Seed etf(String id, String name, String price, String country) {
-    return new Seed(id, name, ETF, price, country, 0, "0", 0);
+    return new Seed(id, name, ETF, price, country, 0, "0");
   }
 
   private static Seed dividend(String id, String name, String price, int interval, String amount) {
-    return new Seed(id, name, DIVIDEND_STOCK, price, "", interval, amount, 0);
+    return new Seed(id, name, DIVIDEND_STOCK, price, "", interval, amount);
   }
 
-  private static Seed crypto(String id, String price, int size) {
-    return new Seed(id, id, CRYPTO, price, "", 0, "0", size);
+  private static Seed crypto(String id, String price) {
+    return new Seed(id, id, CRYPTO, price, "", 0, "0");
   }
 
   public static List<Seed> defaults() {
@@ -57,9 +56,9 @@ public final class MarketSeeds {
         dividend("T", "AT&T (T)", "25.82", 16, "0.0698"),
         dividend("IBM", "IBM (IBM)", "123.60", 9, "0.051"),
         dividend("XOM", "Exxon Mobil (XOM)", "58.94", 14, "0.0562"),
-        crypto("BTC", "42981.32", 100000000),
-        crypto("ETH", "1248.18", 1000000),
-        crypto("LTC", "161.61", 10000),
-        crypto("XRP", "0.33", 1000));
+        crypto("BTC", "42981.32"),
+        crypto("ETH", "1248.18"),
+        crypto("LTC", "161.61"),
+        crypto("XRP", "0.33"));
   }
 }

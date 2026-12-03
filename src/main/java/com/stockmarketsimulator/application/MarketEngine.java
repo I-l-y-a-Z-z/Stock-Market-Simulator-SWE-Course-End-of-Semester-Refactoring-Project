@@ -51,7 +51,8 @@ public final class MarketEngine {
                         asset.category(),
                         quote.buy(),
                         quote.sell(),
-                        asset.changePercent());
+                        asset.changePercent(),
+                        asset.dividends());
                   })
               .toList();
       var positions =

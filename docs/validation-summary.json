@@ -1,0 +1,45 @@
+{
+  "scope": "All domain/application classes; presentation/bootstrap/infrastructure tested separately",
+  "gates": {
+    "line": 0.85,
+    "branch": 0.8
+  },
+  "results": {
+    "default": {
+      "tests": 52,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "core_coverage": {
+        "BRANCH": {
+          "covered": 72,
+          "missed": 0
+        },
+        "LINE": {
+          "covered": 297,
+          "missed": 0
+        }
+      }
+    },
+    "javafx": {
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "core_coverage": {
+        "BRANCH": {
+          "covered": 72,
+          "missed": 0
+        },
+        "LINE": {
+          "covered": 297,
+          "missed": 0
+        }
+      }
+    }
+  },
+  "native_windows": "not executed locally",
+  "native_desktop": "headless Monocle scene verified; native display not executed",
+  "docker": "engine unavailable; image build/run configured for CI",
+  "hosted_ci": "not triggered; nothing pushed"
+}

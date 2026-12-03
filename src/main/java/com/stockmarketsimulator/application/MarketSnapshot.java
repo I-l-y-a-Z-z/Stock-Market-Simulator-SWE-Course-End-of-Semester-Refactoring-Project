@@ -3,6 +3,7 @@ package com.stockmarketsimulator.application;
 import com.stockmarketsimulator.domain.*;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 public record MarketSnapshot(
     String username,
@@ -21,7 +22,8 @@ public record MarketSnapshot(
       AssetCategory category,
       BigDecimal buy,
       BigDecimal sell,
-      BigDecimal changePercent) {}
+      BigDecimal changePercent,
+      Optional<DividendTerms> dividends) {}
 
   public record PositionView(
       AssetId id,

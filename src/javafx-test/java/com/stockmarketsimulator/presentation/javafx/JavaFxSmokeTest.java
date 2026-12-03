@@ -95,6 +95,11 @@ class JavaFxSmokeTest {
             ImageIO.write(output, "png", Path.of("target/javafx-dashboard.png").toFile());
             ((Button) stage.getScene().lookup("#sell")).fire();
             assertEquals("9952.86", ((Label) stage.getScene().lookup("#balance-label")).getText());
+            assets.getSelectionModel().select(16);
+            assertTrue(
+                ((Label) stage.getScene().lookup("#asset-details"))
+                    .getText()
+                    .contains("0.0566 per share every 10 ticks"));
             app.stop();
             assertTrue(schedulerClosed.get());
             finished.complete(null);

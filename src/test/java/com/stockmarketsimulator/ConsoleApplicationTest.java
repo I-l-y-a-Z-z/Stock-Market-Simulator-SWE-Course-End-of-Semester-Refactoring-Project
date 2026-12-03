@@ -67,6 +67,18 @@ class ConsoleApplicationTest {
   }
 
   @Test
+  void dividendCatalogueShowsPaymentTerms() throws Exception {
+    var output = new StringWriter();
+    new ConsoleApplication(
+            new StringReader("Ada\n1000\n2\n5\n0\n0\n0\n"),
+            new PrintWriter(output),
+            () -> {},
+            ConsoleApplicationTest::manual)
+        .run();
+    assertTrue(output.toString().contains("Dividend 0.0566 per share every 10 ticks"));
+  }
+
+  @Test
   void redirectedAndDumbTerminalsDoNotClear() {
     var output = new StringWriter();
     new PlatformTerminal(

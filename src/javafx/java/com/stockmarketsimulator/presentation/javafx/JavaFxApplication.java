@@ -7,6 +7,7 @@ import com.stockmarketsimulator.application.MarketSnapshot.PositionView;
 import com.stockmarketsimulator.application.port.SessionFactory;
 import com.stockmarketsimulator.bootstrap.Sessions;
 import com.stockmarketsimulator.domain.AssetCategory;
+import com.stockmarketsimulator.domain.AssetId;
 import com.stockmarketsimulator.domain.Money;
 import com.stockmarketsimulator.presentation.SimulatorViewModel;
 import java.util.List;
@@ -36,6 +37,7 @@ public final class JavaFxApplication extends Application {
   private Label equityLabel;
   private Label tickLabel;
   private Label status;
+  private Label assetDetails;
   private TextField assetId;
   private TextField quantity;
   private TextField search;
@@ -234,7 +236,9 @@ public final class JavaFxApplication extends Application {
     status = label("Ready", "status");
     status.setId("status");
     status.setWrapText(true);
-    return new VBox(12, commands, status);
+    assetDetails = label("Select an instrument to inspect its dividend terms.", "muted");
+    assetDetails.setId("asset-details");
+    return new VBox(12, commands, assetDetails, status);
   }
 
   private TableView<AssetView> marketTable() {
@@ -255,8 +259,7 @@ public final class JavaFxApplication extends Application {
         .selectedItemProperty()
         .addListener(
             (o, before, after) -> {
-              if (!refreshing && after != null && assetId != null)
-                assetId.setText(after.id().toString());
+              if (!refreshing && after != null && assetId != null) selectAsset(after.id());
             });
     table.setPlaceholder(label("No instruments match your search.", "muted"));
     return table;
@@ -280,12 +283,32 @@ public final class JavaFxApplication extends Application {
         .selectedItemProperty()
         .addListener(
             (o, before, after) -> {
-              if (!refreshing && after != null && assetId != null)
-                assetId.setText(after.id().toString());
+              if (!refreshing && after != null && assetId != null) selectAsset(after.id());
             });
     table.setPlaceholder(
         label("Your portfolio is empty. Select a market instrument to buy.", "muted"));
     return table;
+  }
+
+  private void selectAsset(AssetId id) {
+    if (model.isClosed()) return;
+    assetId.setText(id.toString());
+    model.snapshot().assets().stream()
+        .filter(a -> a.id().equals(id))
+        .findFirst()
+        .ifPresent(
+            asset ->
+                assetDetails.setText(
+                    asset
+                        .dividends()
+                        .map(
+                            terms ->
+                                "Dividend "
+                                    + terms.perShare()
+                                    + " per share every "
+                                    + terms.interval()
+                                    + " ticks")
+                        .orElse("No scheduled dividend for this instrument.")));
   }
 
   private void showTradeResult(boolean succeeded) {
