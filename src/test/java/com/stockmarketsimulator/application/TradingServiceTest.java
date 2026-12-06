@@ -1,8 +1,7 @@
-package com.stockmarketsimulator;
+package com.stockmarketsimulator.application;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.stockmarketsimulator.application.TradingService;
 import com.stockmarketsimulator.application.port.MarketCatalog;
 import com.stockmarketsimulator.domain.*;
 import com.stockmarketsimulator.infrastructure.SeededMarketFactory;

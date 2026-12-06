@@ -1,8 +1,7 @@
-package com.stockmarketsimulator;
+package com.stockmarketsimulator.domain;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.stockmarketsimulator.domain.*;
 import com.stockmarketsimulator.infrastructure.SeededMarketFactory;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;

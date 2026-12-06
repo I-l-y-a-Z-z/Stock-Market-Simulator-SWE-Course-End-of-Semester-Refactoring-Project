@@ -1,4 +1,4 @@
-package com.stockmarketsimulator;
+package com.stockmarketsimulator.integration;
 
 import static org.junit.jupiter.api.Assertions.*;
 

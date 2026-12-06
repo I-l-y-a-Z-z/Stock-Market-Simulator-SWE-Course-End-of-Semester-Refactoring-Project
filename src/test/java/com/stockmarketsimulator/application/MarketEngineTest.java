@@ -1,8 +1,7 @@
-package com.stockmarketsimulator;
+package com.stockmarketsimulator.application;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.stockmarketsimulator.application.*;
 import com.stockmarketsimulator.application.port.TickScheduler;
 import com.stockmarketsimulator.domain.*;
 import com.stockmarketsimulator.infrastructure.*;

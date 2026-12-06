@@ -1,9 +1,9 @@
+package com.stockmarketsimulator.infrastructure;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.stockmarketsimulator.domain.AssetCategory;
 import com.stockmarketsimulator.domain.AssetId;
-import com.stockmarketsimulator.infrastructure.MarketSeeds;
-import com.stockmarketsimulator.infrastructure.SeededMarketFactory;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 

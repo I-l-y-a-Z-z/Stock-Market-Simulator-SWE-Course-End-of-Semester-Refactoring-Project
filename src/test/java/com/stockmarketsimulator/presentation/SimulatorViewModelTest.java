@@ -1,17 +1,16 @@
-package com.stockmarketsimulator;
+package com.stockmarketsimulator.presentation;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.stockmarketsimulator.domain.*;
-import com.stockmarketsimulator.presentation.SimulatorViewModel;
+import com.stockmarketsimulator.support.SessionFixtures;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 
 class SimulatorViewModelTest {
   @Test
   void invalidViewCommandsLeaveAuthoritativeStateUnchanged() {
-    try (var model =
-        new SimulatorViewModel(ConsoleApplicationTest.manual("Ada", Money.of("1000")))) {
+    try (var model = new SimulatorViewModel(SessionFixtures.manual("Ada", Money.of("1000")))) {
       var before = model.snapshot();
       assertFalse(model.buy("MSFT", "-1"));
       assertEquals(before.balance(), model.snapshot().balance());
@@ -28,7 +27,7 @@ class SimulatorViewModelTest {
 
   @Test
   void refreshSubscriptionAndClosureHaveExplicitLifetimes() {
-    var session = ConsoleApplicationTest.manual("Ada", Money.of("1000"));
+    var session = SessionFixtures.manual("Ada", Money.of("1000"));
     var model = new SimulatorViewModel(session);
     var refreshes = new AtomicInteger();
     var subscription = model.subscribe(refreshes::incrementAndGet);

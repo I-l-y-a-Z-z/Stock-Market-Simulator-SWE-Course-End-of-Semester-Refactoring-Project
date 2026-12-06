@@ -1,4 +1,4 @@
-package com.stockmarketsimulator;
+package com.stockmarketsimulator.integration;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -7,6 +7,7 @@ import com.stockmarketsimulator.bootstrap.Demo;
 import com.stockmarketsimulator.domain.*;
 import com.stockmarketsimulator.infrastructure.SeededMarketFactory;
 import com.stockmarketsimulator.presentation.cli.ConsoleApplication;
+import com.stockmarketsimulator.support.SessionFixtures;
 import java.io.*;
 import java.util.concurrent.*;
 import org.junit.jupiter.api.Test;
@@ -62,8 +63,7 @@ class IntegrationTest {
   void thousandsOfBackOperationsDoNotGrowTheCallStack() throws Exception {
     var out = new StringWriter();
     var input = new StringReader("Ada\n1000\n" + "1\n0\n".repeat(2000) + "0\n");
-    new ConsoleApplication(input, new PrintWriter(out), () -> {}, ConsoleApplicationTest::manual)
-        .run();
+    new ConsoleApplication(input, new PrintWriter(out), () -> {}, SessionFixtures::manual).run();
     assertTrue(out.toString().endsWith("Goodbye\n") || out.toString().endsWith("Goodbye\r\n"));
   }
 
@@ -73,7 +73,7 @@ class IntegrationTest {
   void eofAtEveryPromptClosesTheSession(String input) throws Exception {
     var out = new StringWriter();
     new ConsoleApplication(
-            new StringReader(input), new PrintWriter(out), () -> {}, ConsoleApplicationTest::manual)
+            new StringReader(input), new PrintWriter(out), () -> {}, SessionFixtures::manual)
         .run();
     assertTrue(out.toString().contains("Goodbye"));
   }
